@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0d1117">
+    <meta name="description" content="A private, locally stored Matura 2027 study tracker.">
+    <title>Matura 2027 Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Matura 2027 Tracker home">
+          <span class="brand-mark" aria-hidden="true">⌘</span>
+          <span>Matura <span class="brand-year">2027</span></span>
+        </a>
+        <div class="topbar-actions">
+          <span class="local-status"><span class="status-dot"></span> Saved locally</span>
+          <button class="icon-button" id="settings-open" type="button" aria-label="Open settings" title="Settings">⚙</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="welcome-title">
+          <div class="hero-heading">
+            <div>
+              <p class="eyebrow">YOUR STUDY LOG <span class="eyebrow-divider">/</span> 2026—27</p>
+              <h1 id="welcome-title">Small steps. <span>Big results.</span></h1>
+              <p class="hero-copy">Your private space to keep the momentum going.</p>
+            </div>
+            <div class="countdown-card">
+              <div class="countdown-stat">
+                <span class="stat-label">CURRENT STREAK</span>
+                <div><strong id="streak-count">0</strong><span class="stat-unit"> days</span></div>
+              </div>
+              <div class="countdown-divider"></div>
+              <div class="countdown-stat">
+                <span class="stat-label">UNTIL MAY 2027</span>
+                <div><strong id="countdown-count">—</strong><span class="stat-unit"> days</span></div>
+              </div>
+            </div>
+          </div>
+
+          <form class="command-bar" id="command-form">
+            <span class="command-prompt" aria-hidden="true">›</span>
+            <label class="sr-only" for="command-input">Describe what you studied</label>
+            <input id="command-input" type="text" autocomplete="off" placeholder="Tell your tracker what you studied today…">
+            <button class="button button-primary command-submit" id="command-submit" type="submit">
+              <span>Update with AI</span><span aria-hidden="true">↗</span>
+            </button>
+          </form>
+
+          <section class="activity-panel panel" aria-labelledby="activity-title">
+            <div class="panel-heading activity-heading">
+              <div>
+                <h2 id="activity-title">Study activity</h2>
+                <p class="panel-caption">One square for every day you show up.</p>
+              </div>
+              <span class="activity-total"><strong id="activity-total">0</strong> study days</span>
+            </div>
+            <div class="heatmap-scroll">
+              <div class="heatmap" id="heatmap" aria-label="Study activity from December 2026 through May 2027"></div>
+            </div>
+            <div class="heatmap-footer">
+              <span class="heatmap-hint">Select a day to add or edit activity</span>
+              <div class="legend" aria-label="Activity intensity">
+                <span>Less</span>
+                <i class="level-0" aria-hidden="true"></i><i class="level-1" aria-hidden="true"></i>
+                <i class="level-2" aria-hidden="true"></i><i class="level-3" aria-hidden="true"></i>
+                <i class="level-4" aria-hidden="true"></i><span>More</span>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section class="content-grid" aria-label="Study plan">
+          <div class="main-column">
+            <section class="section-block" aria-labelledby="curriculum-title">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">THE ROAD AHEAD</p>
+                  <h2 id="curriculum-title">Your curriculum</h2>
+                </div>
+                <span class="section-meta" id="curriculum-progress">0 / 0 complete</span>
+              </div>
+              <div class="subjects-grid" id="subjects-grid"></div>
+            </section>
+
+            <section class="section-block milestones-section" aria-labelledby="milestones-title">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">SAVE THE DATE</p>
+                  <h2 id="milestones-title">Milestones</h2>
+                </div>
+              </div>
+              <div class="milestones-list" id="milestones-list"></div>
+            </section>
+          </div>
+
+          <aside class="weak-panel panel" aria-labelledby="weak-title">
+            <div class="weak-panel-heading">
+              <div>
+                <p class="eyebrow">SECOND TIME'S THE CHARM</p>
+                <h2 id="weak-title">DO POWTÓRKI <span>X2</span></h2>
+                <p class="panel-caption">Revisit each topic twice to lock it in.</p>
+              </div>
+              <span class="queue-count" id="weak-count">0</span>
+            </div>
+            <ul class="weak-list" id="weak-list"></ul>
+            <form class="add-weak-form" id="weak-form">
+              <label class="sr-only" for="weak-input">Add a topic to review</label>
+              <input id="weak-input" type="text" maxlength="180" placeholder="Add a topic to revisit…">
+              <button class="button button-secondary" type="submit" aria-label="Add weak point">＋</button>
+            </form>
+            <button class="button button-drill" id="drill-button" type="button">
+              <span aria-hidden="true">✳</span> Generuj zadanie z luk
+            </button>
+            <p class="privacy-note">AI practice uses your saved Gemini key. Only selected topics are sent.</p>
+          </aside>
+        </section>
+
+        <section class="ai-result panel" id="ai-result" hidden aria-live="polite">
+          <div class="result-heading">
+            <div><p class="eyebrow">YOUR PERSONAL DRILL</p><h2 id="drill-title">Practice problem</h2></div>
+            <button class="icon-button" id="drill-close" type="button" aria-label="Close practice problem">×</button>
+          </div>
+          <div class="math-content" id="drill-problem"></div>
+          <details class="solution-details">
+            <summary>Show step-by-step solution</summary>
+            <div class="math-content solution-content" id="drill-solution"></div>
+          </details>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>Built for your next chapter.</span>
+        <div class="footer-actions">
+          <button class="text-button" id="export-button" type="button">Export JSON</button>
+          <button class="text-button" id="import-button" type="button">Import JSON</button>
+          <button class="text-button" id="gist-open" type="button">GitHub Gist Sync</button>
+          <input id="import-file" type="file" accept="application/json,.json" hidden>
+        </div>
+      </footer>
+    </div>
+
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+    <aside class="settings-drawer" id="settings-drawer" aria-labelledby="settings-title" aria-hidden="true">
+      <div class="drawer-header">
+        <div><p class="eyebrow">PREFERENCES</p><h2 id="settings-title">Settings</h2></div>
+        <button class="icon-button" id="settings-close" type="button" aria-label="Close settings">×</button>
+      </div>
+      <form id="settings-form" class="settings-form">
+        <label for="gemini-key">Google AI Studio API key</label>
+        <input id="gemini-key" type="password" autocomplete="off" placeholder="Paste your Gemini API key">
+        <p class="field-note">Stored only in this browser's localStorage. It is sent to Google only when you use an AI feature.</p>
+        <label for="gemini-model">Gemini model</label>
+        <select id="gemini-model">
+          <option value="gemini-2.5-flash">gemini-2.5-flash (recommended)</option>
+          <option value="gemini-2.5-pro">gemini-2.5-pro</option>
+          <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+        </select>
+        <button class="button button-primary full-button" type="submit">Save settings</button>
+      </form>
+      <div class="drawer-footnote"><span class="status-dot"></span> Your study data stays on this device unless you choose to sync it.</div>
+    </aside>
+
+    <dialog class="app-dialog" id="activity-dialog">
+      <form id="activity-form" method="dialog">
+        <div class="dialog-header"><div><p class="eyebrow">STUDY LOG</p><h2 id="activity-dialog-title">Log activity</h2></div><button class="icon-button dialog-close" type="button" aria-label="Close">×</button></div>
+        <label for="activity-count-input">Completed items</label>
+        <input id="activity-count-input" type="number" min="0" max="999" value="0">
+        <label for="activity-notes-input">Notes</label>
+        <textarea id="activity-notes-input" rows="4" maxlength="1000" placeholder="What did you work on?"></textarea>
+        <div class="dialog-actions"><button class="button button-secondary dialog-cancel" type="button">Cancel</button><button class="button button-primary" value="save">Save activity</button></div>
+      </form>
+    </dialog>
+
+    <dialog class="app-dialog" id="edit-dialog">
+      <form id="edit-form" method="dialog">
+        <div class="dialog-header"><div><p class="eyebrow">CURRICULUM</p><h2>Edit milestone</h2></div><button class="icon-button dialog-close" type="button" aria-label="Close">×</button></div>
+        <label for="edit-title">Title</label>
+        <input id="edit-title" type="text" maxlength="160" required>
+        <label for="edit-detail">Details</label>
+        <textarea id="edit-detail" rows="4" maxlength="1000"></textarea>
+        <label for="edit-due">Deadline</label>
+        <input id="edit-due" type="date">
+        <div class="dialog-actions"><button class="button button-secondary dialog-cancel" type="button">Cancel</button><button class="button button-primary" value="save">Save changes</button></div>
+      </form>
+    </dialog>
+
+    <dialog class="app-dialog gist-dialog" id="gist-dialog">
+      <form id="gist-form" method="dialog">
+        <div class="dialog-header"><div><p class="eyebrow">CROSS-DEVICE BACKUP</p><h2>GitHub Gist Sync</h2></div><button class="icon-button dialog-close" type="button" aria-label="Close">×</button></div>
+        <p class="dialog-copy">Use a <strong>private Gist</strong> and a GitHub token with the <code>gist</code> scope. Your token is stored in this browser's localStorage; the tracker JSON (not your token) is saved in the Gist.</p>
+        <label for="gist-token">Personal access token</label>
+        <input id="gist-token" type="password" autocomplete="off" placeholder="github_pat_…">
+        <label for="gist-id">Gist ID</label>
+        <input id="gist-id" type="text" autocomplete="off" placeholder="Paste your Gist ID">
+        <div class="dialog-actions gist-actions">
+          <button class="button button-secondary dialog-cancel" type="button">Cancel</button>
+          <button class="button button-secondary" id="gist-download" type="button">Load from Gist</button>
+          <button class="button button-primary" id="gist-upload" type="button">Save to Gist</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>
